@@ -1,0 +1,29 @@
+[package]
+name = "autonio-matrix-firmware"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+
+[[bin]]
+name = "autonio-matrix-firmware"
+harness = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+anyhow = "1.0"
+esp-idf-svc = "0.54"
+log = "0.4"
+matrix-engine = { path = "../crates/matrix-engine" }
+toml-cfg = "0.2"
+
+[build-dependencies]
+embuild = "0.33.7"

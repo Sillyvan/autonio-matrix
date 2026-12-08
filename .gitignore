@@ -1,0 +1,8 @@
+target/
+.embuild/
+Cargo.lock
+.env
+.env.local
+firmware/cfg.toml
+.DS_Store
+*.swp

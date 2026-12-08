@@ -1,0 +1,11 @@
+# Copy to firmware/cfg.toml (gitignored) before flashing with your real credentials
+[autonio-matrix-firmware]
+wifi_ssid = "YOUR_WIFI_SSID"
+wifi_psk = "YOUR_WIFI_PASSWORD"
+api_url = "https://autonio.ch/api/stats"
+api_key = "YOUR_AUTONIO_BEARER_KEY"
+poll_seconds = 900
+# 0, 90, 180, or 270
+rotation_deg = 0
+# Emit MATRIX_FRAME lines over USB UART0 so the macOS simulator can mirror the live ESP32
+serial_mirror = true

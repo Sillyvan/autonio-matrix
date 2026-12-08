@@ -1,0 +1,13 @@
+[package]
+name = "simulator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dotenvy = "0.15"
+eframe = "0.38"
+matrix-engine = { path = "../matrix-engine" }
+serde_json.workspace = true
+serialport = "4.10"
+ureq = "3.6"
