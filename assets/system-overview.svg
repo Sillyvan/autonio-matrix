@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">autonio-matrix data path</title>
+  <desc id="desc">The ESP32 fetches autonio.ch/api/stats over HTTPS every 900 seconds. The main loop renders MatrixApp slides. An esp_timer on Core 1 pushes 64 bit-planes over SPI to the IKEA 16 by 16 panel. The main loop also mirrors frames over USB UART0 to the macOS simulator.</desc>
+
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; }
+    .flow { fill: none; stroke: #334155; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .h { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .s { font-size: 12.5px; fill: #475569; }
+    .lbl { font-size: 12px; font-weight: 700; fill: #334155; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="480" rx="18" fill="#f8fafc"/>
+  <rect x="1" y="1" width="1198" height="478" rx="18" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+
+  <text x="40" y="50" class="sans" font-size="22" font-weight="700" fill="#0f172a">Data path</text>
+
+  <!-- API -->
+  <rect x="40" y="130" width="220" height="90" rx="10" class="box"/>
+  <text x="150" y="160" class="sans h" text-anchor="middle">autonio.ch</text>
+  <text x="150" y="182" class="mono s" text-anchor="middle">GET /api/stats</text>
+  <text x="150" y="202" class="sans s" text-anchor="middle">Bearer key, ETag</text>
+
+  <!-- ESP32 container -->
+  <rect x="320" y="90" width="490" height="300" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="340" y="116" class="sans" font-size="14" font-weight="700" fill="#3730a3">ESP32 firmware</text>
+
+  <rect x="340" y="130" width="230" height="90" rx="10" class="box"/>
+  <text x="455" y="160" class="sans h" text-anchor="middle">net-poller thread</text>
+  <text x="455" y="182" class="sans s" text-anchor="middle">Wi-Fi driver on Core 0</text>
+  <text x="455" y="202" class="sans s" text-anchor="middle">HTTPS poll every 900 s</text>
+
+  <rect x="340" y="270" width="230" height="90" rx="10" class="box"/>
+  <text x="455" y="300" class="sans h" text-anchor="middle">main loop, 50 Hz</text>
+  <text x="455" y="322" class="sans s" text-anchor="middle">MatrixApp slides</text>
+  <text x="455" y="342" class="sans s" text-anchor="middle">GPIO 32 button gestures</text>
+
+  <rect x="630" y="270" width="160" height="90" rx="10" class="box"/>
+  <text x="710" y="300" class="sans h" text-anchor="middle">esp_timer</text>
+  <text x="710" y="322" class="sans s" text-anchor="middle">pinned to Core 1</text>
+  <text x="710" y="342" class="sans s" text-anchor="middle">1 plane per 200 µs</text>
+
+  <!-- Panel -->
+  <rect x="890" y="110" width="270" height="110" rx="10" class="box"/>
+  <text x="1025" y="142" class="sans h" text-anchor="middle">IKEA OBEGRÄNSAD</text>
+  <text x="1025" y="164" class="sans s" text-anchor="middle">16 × 16 LEDs, 64 gray levels</text>
+  <text x="1025" y="184" class="sans s" text-anchor="middle">SPI 10 MHz on CLK, DI, CLA</text>
+  <text x="1025" y="204" class="sans s" text-anchor="middle">40 kHz PWM on EN</text>
+
+  <!-- Simulator -->
+  <rect x="890" y="280" width="270" height="110" rx="10" class="box"/>
+  <text x="1025" y="312" class="sans h" text-anchor="middle">macOS simulator</text>
+  <text x="1025" y="334" class="mono s" text-anchor="middle">cargo run -p simulator</text>
+  <text x="1025" y="354" class="sans s" text-anchor="middle">Live ESP32 (USB) mode</text>
+  <text x="1025" y="374" class="sans s" text-anchor="middle">mirrors frames, sends button</text>
+
+  <!-- Flows -->
+  <path class="flow" d="M260 175 H334" marker-end="url(#arrow)"/>
+  <text x="297" y="164" class="sans lbl" text-anchor="middle">JSON</text>
+
+  <path class="flow" d="M455 220 V264" marker-end="url(#arrow)"/>
+  <text x="467" y="247" class="sans lbl">MarketplaceStats</text>
+
+  <path class="flow" d="M570 315 H624" marker-end="url(#arrow)"/>
+  <text x="597" y="300" class="sans lbl" text-anchor="middle">planes</text>
+
+  <path class="flow" d="M790 315 H840 V165 H884" marker-end="url(#arrow)"/>
+  <text x="850" y="248" class="sans lbl">SPI</text>
+
+  <path class="flow" d="M455 360 V430 H1025 V396" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="740" y="420" class="sans lbl" text-anchor="middle">USB UART0, 115200 baud: MATRIX_FRAME out, button and FETCH in</text>
+</svg>
